@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% block title %}Contact Us — AI-Solution{% endblock %}
+
+{% block content %}
+
+<!-- ============================================================
+     CONTACT HERO
+     ============================================================ -->
+<section class="contact-hero">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb-1" style="opacity:0.4;"></div>
+    <div class="grid-dots"></div>
+  </div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div data-aos="fade-up">
+      <span class="section-label" style="justify-content:center;">Get in Touch</span>
+    </div>
+    <h1 class="section-title" style="text-align:center;font-size:clamp(32px,4.5vw,58px);" data-aos="fade-up" data-aos-delay="100">
+      Start Your <span class="grad-text">AI Journey</span>
+    </h1>
+    <p class="section-subtitle" style="text-align:center;margin:0 auto;" data-aos="fade-up" data-aos-delay="200">
+      No registration barriers. No account creation. Tell us about your challenge and our solutions team will respond within one business day.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT PAGE LAYOUT
+     ============================================================ -->
+<div class="container contact-page-layout">
+  <!-- Centered Form -->
+  <div class="contact-form-center" data-aos="fade-up">
+    <div class="contact-form-wrap glass-card">
+      <span class="section-label">Inquiry Form</span>
+      <h3>Send Us a Message</h3>
+      <p>Complete the form below and our solutions team will prepare a tailored response for your industrial context.</p>
+
+      {% if success %}
+      <div class="success-msg">
+        <i class="fas fa-check-circle" style="font-size:18px;"></i>
+        <div>
+          <strong>Message sent successfully!</strong><br />
+          <span style="font-size:13px;font-weight:normal;">Our team will review your inquiry and respond within one business day.</span>
+        </div>
+      </div>
+      {% endif %}
+
+      {% if error %}
+      <div class="login-error" style="margin-bottom:16px;">
+        <i class="fas fa-exclamation-circle"></i> {{ error }}
+      </div>
+      {% endif %}
+
+      <form method="POST" action="/contact">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="name">Full Name *</label>
+            <input class="form-input" type="text" id="name" name="name" placeholder="Jane Doe" required />
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email Address *</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="jane@example.com" required />
+          </div>
+
+          <div class="form-field">
+            <label for="phone">Phone Number</label>
+            <input class="form-input" type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" />
+          </div>
+
+          <div class="form-field">
+            <label for="company">Company Name</label>
+            <input class="form-input" type="text" id="company" name="company" placeholder="Acme Corp" />
+          </div>
+
+          <div class="form-field">
+            <label for="country">Country</label>
+            <select class="form-input" id="country" name="country">
+              <option value="United States">United States</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="Canada">Canada</option>
+              <option value="Germany">Germany</option>
+              <option value="France">France</option>
+              <option value="Australia">Australia</option>
+              <option value="Japan">Japan</option>
+              <option value="India">India</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="job_title">Job Title</label>
+            <input class="form-input" type="text" id="job_title" name="job_title" placeholder="Systems Administrator" />
+          </div>
+
+          <div class="form-field full">
+            <label for="job_details">Inquiry Details *</label>
+            <textarea class="form-input" id="job_details" name="job_details" rows="5" placeholder="Please describe your inquiry in detail — include your operational context, current infrastructure, and specific challenges you'd like ALINSIGHT to address..." required></textarea>
+          </div>
+
+          <div class="form-field full">
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;letter-spacing:0.08em;">
+              SEND MESSAGE &nbsp;<i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <p style="font-size:12px;color:var(--text-muted);text-align:center;margin-top:16px;">
+        <i class="fas fa-lock" style="color:var(--cyan);margin-right:4px;"></i>
+        Your information is encrypted and will never be shared with third parties.
+      </p>
+    </div>
+  </div>
+
+  <!-- Direct Contact Info (Placed below the form, using original working classes) -->
+  <div class="contact-info glass-card" style="padding:48px; margin-top: 48px;" data-aos="fade-up" data-aos-delay="100">
+    <span class="section-label">Direct Contact</span>
+    <div class="contact-info-header">
+      <div>
+        <h3>Reach Our Team</h3>
+        <p>Available to enterprise clients, technology partners, and organizations exploring industrial AI transformation.</p>
+      </div>
+      <div class="contact-live contact-live-inline">
+        <span class="dot dot-active"></span>
+        Live Chat Available — avg. response &lt; 3 minutes
+      </div>
+    </div>
+
+    <div class="contact-methods contact-methods-horizontal">
+      <div class="contact-method">
+        <div class="contact-method-icon"><i class="fas fa-envelope"></i></div>
+        <div class="contact-method-text">
+          <p>Email Support</p>
+          <a href="mailto:support@adminpanel.com">support@adminpanel.com</a>
+        </div>
+      </div>
+
+      <div class="contact-method">
+        <div class="contact-method-icon"><i class="fas fa-phone-alt"></i></div>
+        <div class="contact-method-text">
+          <p>Phone</p>
+          <a href="tel:+18002364637">+1 (800) ADMIN-HELP</a>
+        </div>
+      </div>
+
+      <div class="contact-method">
+        <div class="contact-method-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="contact-method-text">
+          <p>Headquarters</p>
+          <span>Grand Blueprint Hall, Sunderland SR1 4NE, UK</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-info-footer">
+      <a href="#" class="btn btn-outline" style="justify-content:center;">
+        <i class="fas fa-book-open"></i> Browse Documentation
+      </a>
+
+      <div class="office-hours-box">
+        <h5>Office Hours</h5>
+        <div class="office-hours-list">
+          <div><span>Monday – Friday</span><span>08:00 – 18:00 GMT</span></div>
+          <div><span>Saturday</span><span>09:00 – 13:00 GMT</span></div>
+          <div><span>Sunday</span><span style="color:var(--danger);">Closed</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

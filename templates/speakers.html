@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}All Speakers — Industrial AI Summit 2024{% endblock %}
+
+{% block content %}
+<section style="padding: 120px 0 80px; background: var(--bg-surface);">
+  <div class="container">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="section-label" style="justify-content:center;">Summit Speakers</span>
+      <h2 class="section-title">The Voices of <span class="grad-text">Industrial AI</span></h2>
+      <p class="section-subtitle" style="margin:0 auto;">Meet the 24 visionaries, engineers, and strategists leading the AI transformation across global industries.</p>
+    </div>
+
+    <div class="speakers-grid" data-aos="fade-up" data-aos-delay="100">
+      <!-- Original 4 -->
+      <div class="speaker-card" tabindex="0">
+        <div class="speaker-photo">
+          <span class="speaker-photo-badge">Keynote</span>
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80" alt="Dr. Aris Thorne" loading="lazy" />
+        </div>
+        <div class="speaker-hover-box">
+          <h5>Session focus</h5>
+          <p>Systems architecture, industrial AI governance, and platform design for large-scale deployments.</p>
+        </div>
+        <div class="speaker-avatar">AT</div>
+        <h4 class="speaker-name">Dr. Aris Thorne</h4>
+        <p class="speaker-role">Lead System Architect<br /><span style="color:var(--cyan);font-size:12px;">ALINSIGHT Labs</span></p>
+      </div>
+
+      <div class="speaker-card" tabindex="0">
+        <div class="speaker-photo">
+          <span class="speaker-photo-badge">Strategy</span>
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80" alt="Elena Vane" loading="lazy" />
+        </div>
+        <div class="speaker-hover-box">
+          <h5>Session focus</h5>
+          <p>Translating technical telemetry into strategy and measurable business outcomes.</p>
+        </div>
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#6C3AFF,#00D4FF);">EV</div>
+        <h4 class="speaker-name">Elena Vane</h4>
+        <p class="speaker-role">Information Strategist<br /><span style="color:var(--cyan);font-size:12px;">DataRobot Europe</span></p>
+      </div>
+
+      <div class="speaker-card" tabindex="0">
+        <div class="speaker-photo">
+          <span class="speaker-photo-badge">Workshop</span>
+          <img src="https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=900&q=80" alt="Marcus Con" loading="lazy" />
+        </div>
+        <div class="speaker-hover-box">
+          <h5>Session focus</h5>
+          <p>Designing interfaces that reduce operator friction and support fast decisions.</p>
+        </div>
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#0052FF,#6C3AFF);">MC</div>
+        <h4 class="speaker-name">Marcus Con</h4>
+        <p class="speaker-role">UX Logic Consultant<br /><span style="color:var(--cyan);font-size:12px;">UiPath Advisory</span></p>
+      </div>
+
+      <div class="speaker-card" tabindex="0">
+        <div class="speaker-photo">
+          <span class="speaker-photo-badge">Infrastructure</span>
+          <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=900&q=80" alt="Sara Jenkins" loading="lazy" />
+        </div>
+        <div class="speaker-hover-box">
+          <h5>Session focus</h5>
+          <p>Infrastructure scaling, reliability engineering, and continuous operational demand.</p>
+        </div>
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#00D4FF,#10B981);">SJ</div>
+        <h4 class="speaker-name">Sara Jenkins</h4>
+        <p class="speaker-role">Core Infrastructure Lead<br /><span style="color:var(--cyan);font-size:12px;">C3.ai Enterprise</span></p>
+      </div>
+
+      <!-- Additional Speakers -->
+      <div class="speaker-card" tabindex="0">
+        <div class="speaker-photo">
+          <span class="speaker-photo-badge">Security</span>
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80" alt="David Miller" loading="lazy" />
+        </div>
+        <div class="speaker-hover-box">
+          <h5>Session focus</h5>
+          <p>Zero-trust security frameworks for connected industrial assets and legacy systems.</p>
+        </div>
+        <div class="speaker-avatar" style="background:var(--grad);">DM</div>
+        <h4 class="speaker-name">David Miller</h4>
+        <p class="speaker-role">Chief Security Officer<br /><span style="color:var(--cyan);font-size:12px;">CyberGrid Solutions</span></p>
+      </div>
+
+      <div class="speaker-card" tabindex="0">
+        <div class="speaker-photo">
+          <span class="speaker-photo-badge">ML Ops</span>
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80" alt="Lila Zhang" loading="lazy" />
+        </div>
+        <div class="speaker-hover-box">
+          <h5>Session focus</h5>
+          <p>Continuous learning loops and model versioning in high-frequency data environments.</p>
+        </div>
+        <div class="speaker-avatar" style="background:var(--cyan-soft); color:var(--cyan);">LZ</div>
+        <h4 class="speaker-name">Lila Zhang</h4>
+        <p class="speaker-role">Head of ML Ops<br /><span style="color:var(--cyan);font-size:12px;">NVIDIA Industrial</span></p>
+      </div>
+
+      <div class="speaker-card" tabindex="0">
+        <div class="speaker-photo">
+          <span class="speaker-photo-badge">Analytics</span>
+          <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=80" alt="Thomas Beck" loading="lazy" />
+        </div>
+        <div class="speaker-hover-box">
+          <h5>Session focus</h5>
+          <p>Advanced telemetry visualization and predictive maintenance for energy grids.</p>
+        </div>
+        <div class="speaker-avatar" style="background:#10B981; color:#fff;">TB</div>
+        <h4 class="speaker-name">Thomas Beck</h4>
+        <p class="speaker-role">Director of Analytics<br /><span style="color:var(--cyan);font-size:12px;">Siemens Digital Industries</span></p>
+      </div>
+
+      <div class="speaker-card" tabindex="0">
+        <div class="speaker-photo">
+          <span class="speaker-photo-badge">IoT</span>
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=900&q=80" alt="Sophie Amery" loading="lazy" />
+        </div>
+        <div class="speaker-hover-box">
+          <h5>Session focus</h5>
+          <p>Sensor integration and edge computing for distributed manufacturing facilities.</p>
+        </div>
+        <div class="speaker-avatar" style="background:var(--primary-soft); color:var(--primary);">SA</div>
+        <h4 class="speaker-name">Sophie Amery</h4>
+        <p class="speaker-role">IoT Integration Lead<br /><span style="color:var(--cyan);font-size:12px;">ARM Holdings</span></p>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:60px;">
+      <p style="color:var(--text-muted);margin-bottom:24px;">And 16 more industry experts joining us for panels and breakout sessions.</p>
+      <a href="/events#register" class="btn btn-primary btn-lg">Register for the Summit</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Registrations — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}" />
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">A</div>
+      <span>AI-Solution</span>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="sidebar-label">Admin</span>
+      <a class="sidebar-link" href="/admin/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <a class="sidebar-link active" href="/admin/registrations"><i class="fas fa-ticket-alt"></i> Registrations</a>
+      <a class="sidebar-link" href="/admin/export/csv"><i class="fas fa-file-csv"></i> Export CSV</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="uptime-badge"><span class="dot dot-active"></span> Uptime: 99.99%</div>
+      <a class="sidebar-logout" href="/admin/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-header">
+      <div>
+        <h1>Event Registrations</h1>
+        <p>List of attendees who registered for upcoming events</p>
+      </div>
+      <div class="admin-header-right">
+        <a href="/admin/export/csv" class="btn btn-outline btn-sm"><i class="fas fa-download"></i> Export CSV</a>
+        <div class="admin-avatar">A</div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="leads-panel">
+        <div class="leads-header">
+          <h3>Registrations</h3>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span style="font-size:13px;color:var(--text-muted);">Total: <strong>{{ registrations|length }}</strong></span>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Company</th>
+                <th>Ticket</th>
+                <th>Received</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in registrations %}
+              <tr>
+                <td>{{ r.id }}</td>
+                <td>{{ r.name }}</td>
+                <td><a href="mailto:{{ r.email }}">{{ r.email }}</a></td>
+                <td>{{ r.phone or '—' }}</td>
+                <td>{{ r.company or '—' }}</td>
+                <td>{{ r.ticket_type }}</td>
+                <td>{{ r.submitted_at | time_ago }}</td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="7" style="text-align:center;padding:48px;color:var(--text-muted);">No registrations yet.</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

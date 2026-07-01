@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Dashboard — AI-Solution Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}" />
+</head>
+<body>
+<div class="admin-layout">
+
+  <!-- ======================================================
+       SIDEBAR
+       ====================================================== -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">A</div>
+      <span>AI-Solution</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <span class="sidebar-label">Main</span>
+      <a class="sidebar-link active" href="/admin/dashboard">
+        <i class="fas fa-tachometer-alt"></i> Dashboard
+      </a>
+      <a class="sidebar-link" href="/admin/export/csv">
+        <i class="fas fa-file-csv"></i> Export CSV
+      </a>
+      <a class="sidebar-link" href="/contact">
+        <i class="fas fa-inbox"></i> New Inquiry
+        <span class="sidebar-badge sidebar-badge-primary">+</span>
+      </a>
+
+      <span class="sidebar-label" style="margin-top:8px;">Records</span>
+      <a class="sidebar-link" href="#leads-section">
+        <i class="fas fa-list"></i> All Leads
+        <span class="sidebar-badge sidebar-badge-primary" id="sb-total">{{ stats.total }}</span>
+      </a>
+      <a class="sidebar-link" href="#registrations-section">
+        <i class="fas fa-ticket-alt"></i> Registrations
+        <span class="sidebar-badge sidebar-badge-cyan">{{ registrations|length }}</span>
+      </a>
+      <a class="sidebar-link" href="#" onclick="setFilter('ACTIVE');return false;">
+        <i class="fas fa-user-check"></i> Active Leads
+        <span class="sidebar-badge sidebar-badge-green" id="sb-active">{{ stats.active }}</span>
+      </a>
+
+      <span class="sidebar-label" style="margin-top:8px;">System</span>
+      <a class="sidebar-link" href="#admin-section">
+        <i class="fas fa-user-shield"></i> Admins
+        <span class="sidebar-badge sidebar-badge-primary">{{ admins|length }}</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="uptime-badge"><span class="dot dot-active"></span> Uptime: 99.99%</div>
+      <a class="sidebar-logout" href="/admin/logout">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- ======================================================
+       MAIN CONTENT
+       ====================================================== -->
+  <div class="admin-main">
+    <header class="admin-header">
+      <div>
+        <h1>System Dashboard</h1>
+        <p>ALINSIGHT Control Center &mdash; Real-time lead intelligence</p>
+      </div>
+      <div class="admin-header-right">
+        <a href="/admin/export/csv" class="btn btn-outline btn-sm">
+          <i class="fas fa-download"></i> Export CSV
+        </a>
+        <span style="font-size:12px;color:var(--text-muted);">
+          <i class="fas fa-circle" style="color:var(--success);font-size:8px;margin-right:4px;"></i>
+          All systems operational
+        </span>
+        <div class="admin-avatar">A</div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+
+      <!-- Metrics row -->
+      <div class="metrics-row">
+        <div class="metric-card">
+          <div class="metric-icon blue"><i class="fas fa-users"></i></div>
+          <div class="metric-value" id="m-active">{{ stats.active }}</div>
+          <div class="metric-label">Active Leads</div>
+          <div class="metric-trend trend-up"><i class="fas fa-arrow-up"></i> Live from database</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon cyan"><i class="fas fa-inbox"></i></div>
+          <div class="metric-value" id="m-total">{{ stats.total }}</div>
+          <div class="metric-label">Total Inquiries</div>
+          <div class="metric-trend trend-up"><i class="fas fa-database"></i> All time submissions</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon green"><i class="fas fa-server"></i></div>
+          <div class="metric-value">99.9%</div>
+          <div class="metric-label">System Uptime</div>
+          <div class="metric-trend trend-up"><i class="fas fa-check-circle"></i> All nodes healthy</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon orange"><i class="fas fa-tachometer-alt"></i></div>
+          <div class="metric-value">&lt;8ms</div>
+          <div class="metric-label">Avg. Latency</div>
+          <div class="metric-trend trend-up"><i class="fas fa-arrow-down"></i> 3ms vs last hour</div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="chart-panel">
+        <div class="chart-header">
+          <div>
+            <h3>Lead Acquisition — Last 6 Months</h3>
+            <p>Monthly submission counts from the live database</p>
+          </div>
+        </div>
+        <div class="chart-body">
+          <canvas id="growthChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Leads table -->
+      <div class="leads-panel" id="leads-section">
+        <div class="leads-header">
+          <h3>Lead Ingestion <span id="visible-count" style="font-size:13px;font-weight:500;color:var(--text-muted);margin-left:8px;"></span></h3>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <!-- Search -->
+            <div class="search-wrap">
+              <i class="fas fa-search"></i>
+              <input id="search-input" type="text" placeholder="Search name, company, country…" autocomplete="off" />
+            </div>
+            <!-- Status filter -->
+            <select id="status-filter" class="filter-select">
+              <option value="ALL">All Status</option>
+              <option value="ACTIVE">Active</option>
+              <option value="INACTIVE">Inactive</option>
+            </select>
+            <a href="/admin/export/csv" class="btn btn-primary btn-sm"><i class="fas fa-download"></i> CSV</a>
+          </div>
+        </div>
+
+        <!-- Toast notification -->
+        <div id="toast" class="dash-toast"></div>
+
+        <div style="overflow-x:auto;">
+          <table class="data-table" id="leads-table">
+            <thead>
+              <tr>
+                <th>Lead</th>
+                <th>Title / Company</th>
+                <th>Country</th>
+                <th>Received</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="leads-body">
+              {% for s in submissions %}
+              <tr class="lead-row"
+                  data-id="{{ s.id }}"
+                  data-name="{{ s.name | lower }}"
+                  data-company="{{ (s.company or '') | lower }}"
+                  data-country="{{ (s.country or '') | lower }}"
+                  data-email="{{ (s.email or '') | lower }}"
+                  data-title="{{ (s.job_title or '') | lower }}"
+                  data-status="{{ s.status }}"
+                  data-reply="{{ s.reply_text or '' }}"
+                  data-replied-at="{{ s.replied_at | time_ago if s.replied_at else '' }}">
+                <td>
+                  <div class="td-user">
+                    <div class="td-avatar">{{ s.name[0].upper() }}</div>
+                    <div>
+                      <div class="td-name">
+                        {{ s.name }}
+                        {% if s.reply_text %}
+                        <span class="badge badge-success" style="font-size: 10px; padding: 2px 6px; margin-left: 5px;">
+                          <i class="fas fa-reply"></i>
+                        </span>
+                        {% endif %}
+                      </div>
+                      <div class="td-email">{{ s.email }}</div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="td-name" style="font-size:13px;">{{ s.job_title or '—' }}</div>
+                  <div class="td-email">{{ s.company or '—' }}</div>
+                </td>
+                <td style="font-size:13px;color:var(--text-sec);">{{ s.country or '—' }}</td>
+                <td style="font-size:13px;color:var(--text-muted);">{{ s.submitted_at | time_ago }}</td>
+                <td>
+                  <button class="badge status-toggle {% if s.status == 'ACTIVE' %}badge-success{% else %}badge-danger{% endif %}"
+                          data-id="{{ s.id }}" data-status="{{ s.status }}" title="Click to toggle status">
+                    <span class="dot {% if s.status == 'ACTIVE' %}dot-active{% else %}dot-inactive{% endif %}"></span>
+                    {{ s.status }}
+                  </button>
+                </td>
+                <td>
+                  <div class="td-actions">
+                    <button class="td-action-btn action-view" data-id="{{ s.id }}"
+                      data-name="{{ s.name }}"
+                      data-email="{{ s.email }}"
+                      data-phone="{{ s.phone or '' }}"
+                      data-company="{{ s.company or '' }}"
+                      data-country="{{ s.country or '' }}"
+                      data-title="{{ s.job_title or '' }}"
+                      data-details="{{ s.job_details or '' }}"
+                      data-submitted="{{ s.submitted_at | time_ago }}"
+                      data-status="{{ s.status }}"
+                      data-reply="{{ s.reply_text or '' }}"
+                      data-replied-at="{{ s.replied_at | time_ago if s.replied_at else '' }}"
+                      title="View full details">
+                      <i class="fas fa-eye"></i> View
+                    </button>
+                    <button class="td-action-btn action-del" data-id="{{ s.id }}" title="Delete lead">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="6" style="text-align:center;padding:48px;color:var(--text-muted);">
+                  <i class="fas fa-inbox" style="font-size:32px;margin-bottom:12px;display:block;opacity:0.4;"></i>
+                  No inquiries yet. <a href="/contact" style="color:var(--cyan);">Submit a test inquiry</a> to see it here.
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Empty-state shown when search returns nothing -->
+        <div id="no-results" style="display:none;text-align:center;padding:48px;color:var(--text-muted);">
+          <i class="fas fa-search" style="font-size:28px;margin-bottom:12px;display:block;opacity:0.4;"></i>
+          No leads match your search.
+        </div>
+      </div>
+
+      <!-- Event Registrations Panel -->
+      <div class="leads-panel" id="registrations-section" style="margin-top: 24px;">
+        <div class="leads-header">
+          <h3>Event Registrations</h3>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span style="font-size:13px;color:var(--text-muted);">Total: <strong>{{ registrations|length }}</strong></span>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Attendee</th>
+                <th>Company / Phone</th>
+                <th>Ticket Type</th>
+                <th>Received</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in registrations %}
+              <tr>
+                <td>
+                  <div class="td-user">
+                    <div class="td-avatar" style="background: var(--cyan-soft); color: var(--cyan);">{{ r.name[0].upper() }}</div>
+                    <div>
+                      <div class="td-name">{{ r.name }}</div>
+                      <div class="td-email">{{ r.email }}</div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="td-name" style="font-size:13px;">{{ r.company or '—' }}</div>
+                  <div class="td-email">{{ r.phone or '—' }}</div>
+                </td>
+                <td>
+                  <span class="badge {% if r.ticket_type == 'VIP' %}badge-success{% elif r.ticket_type == 'General' %}badge-primary{% else %}badge-danger{% endif %}">
+                    {{ r.ticket_type }}
+                  </span>
+                </td>
+                <td style="font-size:13px;color:var(--text-muted);">{{ r.submitted_at | time_ago }}</td>
+                <td style="font-size:13px;color:var(--text-sec); max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ r.notes }}">
+                  {{ r.notes or '—' }}
+                </td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="5" style="text-align:center;padding:48px;color:var(--text-muted);">
+                  <i class="fas fa-ticket-alt" style="font-size:32px;margin-bottom:12px;display:block;opacity:0.4;"></i>
+                  No registrations yet.
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Management Panel -->
+      <div class="leads-panel" id="admin-section" style="margin-top: 24px;">
+        <div class="leads-header">
+          <h3>Admin Management</h3>
+          <button class="btn btn-primary btn-sm" onclick="showAddAdminModal()">
+            <i class="fas fa-plus"></i> Add Admin
+          </button>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for a in admins %}
+              <tr class="admin-row" data-id="{{ a.id }}">
+                <td>
+                  <div class="td-user">
+                    <div class="td-avatar" style="background: var(--primary-soft); color: var(--primary);">{{ a.username[0].upper() }}</div>
+                    <div>
+                      <div class="td-name">{{ a.username }} {% if a.username == current_admin %}(You){% endif %}</div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <span class="badge badge-success">Active</span>
+                </td>
+                <td style="font-size:13px;color:var(--text-muted);">{{ a.created_at.strftime('%Y-%m-%d') }}</td>
+                <td>
+                  <div class="td-actions">
+                    <button class="td-action-btn" onclick="showChangePasswordModal({{ a.id }}, '{{ a.username }}')" title="Change Password">
+                      <i class="fas fa-key"></i> Pass
+                    </button>
+                    {% if a.username != current_admin %}
+                    <button class="td-action-btn action-del-admin" onclick="deleteAdmin({{ a.id }}, '{{ a.username }}')" title="Delete Admin">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                    {% endif %}
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /admin-content -->
+  </div><!-- /admin-main -->
+</div><!-- /admin-layout -->
+
+<!-- ======================================================
+     ADD ADMIN MODAL
+     ====================================================== -->
+<div id="add-admin-modal" class="dash-modal-backdrop" style="display:none;">
+  <div class="dash-modal" style="max-width:400px;">
+    <div class="dash-modal-header">
+      <h3><i class="fas fa-user-plus" style="margin-right:8px;color:var(--primary);"></i> Add New Admin</h3>
+      <button onclick="hideModal('add-admin-modal')" class="modal-close-btn">×</button>
+    </div>
+    <div class="dash-modal-body">
+      <div class="modal-field">
+        <span class="mf-label">Username</span>
+        <input type="text" id="new-admin-user" class="filter-select" style="width:100%;" placeholder="Enter username">
+      </div>
+      <div class="modal-field">
+        <span class="mf-label">Password</span>
+        <input type="password" id="new-admin-pass" class="filter-select" style="width:100%;" placeholder="Enter password">
+      </div>
+    </div>
+    <div class="dash-modal-footer">
+      <button onclick="saveNewAdmin()" class="btn btn-primary btn-sm">Create Admin</button>
+      <button onclick="hideModal('add-admin-modal')" class="btn btn-outline btn-sm">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     CHANGE PASSWORD MODAL
+     ====================================================== -->
+<div id="password-modal" class="dash-modal-backdrop" style="display:none;">
+  <div class="dash-modal" style="max-width:400px;">
+    <div class="dash-modal-header">
+      <h3><i class="fas fa-key" style="margin-right:8px;color:var(--primary);"></i> Change Password</h3>
+      <button onclick="hideModal('password-modal')" class="modal-close-btn">×</button>
+    </div>
+    <div class="dash-modal-body">
+      <div class="modal-field">
+        <span class="mf-label">User</span>
+        <span class="mf-val" id="pass-modal-user"></span>
+      </div>
+      <div class="modal-field">
+        <span class="mf-label">New Password</span>
+        <input type="password" id="new-pass-input" class="filter-select" style="width:100%;" placeholder="Enter new password">
+      </div>
+    </div>
+    <div class="dash-modal-footer">
+      <button id="save-pass-btn" class="btn btn-primary btn-sm">Update Password</button>
+      <button onclick="hideModal('password-modal')" class="btn btn-outline btn-sm">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     DETAIL MODAL
+     ====================================================== -->
+<div id="detail-modal" class="dash-modal-backdrop" style="display:none;">
+  <div class="dash-modal">
+    <div class="dash-modal-header">
+      <h3><i class="fas fa-user-circle" style="margin-right:8px;color:var(--primary);"></i> Lead Details</h3>
+      <button id="modal-close" class="modal-close-btn">×</button>
+    </div>
+    <div id="modal-body" class="dash-modal-body"></div>
+    <div class="dash-modal-footer">
+      <button id="modal-reply-btn" class="btn btn-outline btn-sm" style="background: var(--cyan); color: #fff; border: none;">
+        <i class="fas fa-reply"></i> Reply
+      </button>
+      <button id="modal-toggle-btn" class="btn btn-outline btn-sm">Toggle Status</button>
+      <button id="modal-close2" class="btn btn-primary btn-sm">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     CONFIRM DELETE MODAL
+     ====================================================== -->
+<div id="confirm-modal" class="dash-modal-backdrop" style="display:none;">
+  <div class="dash-modal" style="max-width:380px;">
+    <div class="dash-modal-header">
+      <h3><i class="fas fa-exclamation-triangle" style="margin-right:8px;color:#ef4444;"></i> Confirm Delete</h3>
+    </div>
+    <div style="padding:20px 28px;font-size:14px;color:var(--text-sec);">
+      Are you sure you want to permanently delete <strong id="confirm-name"></strong>? This cannot be undone.
+    </div>
+    <div class="dash-modal-footer">
+      <button id="confirm-cancel" class="btn btn-outline btn-sm">Cancel</button>
+      <button id="confirm-ok" class="btn btn-sm" style="background:#ef4444;color:#fff;border:none;">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+/* --------------------------------------------------------
+   Chart — real monthly data from backend
+-------------------------------------------------------- */
+const monthlyLabels = {{ monthly | map(attribute='month') | list | tojson }};
+const monthlyCounts = {{ monthly | map(attribute='count') | list | tojson }};
+
+const ctx = document.getElementById('growthChart').getContext('2d');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: monthlyLabels,
+    datasets: [
+      {
+        label: 'Leads Received',
+        data: monthlyCounts,
+        backgroundColor: 'rgba(99,102,241,0.18)',
+        borderColor: '#6366F1',
+        borderWidth: 2,
+        borderRadius: 6,
+        hoverBackgroundColor: 'rgba(99,102,241,0.35)',
+      },
+      {
+        type: 'line',
+        label: 'Cumulative',
+        data: monthlyCounts.map((_, i) => monthlyCounts.slice(0, i + 1).reduce((a, b) => a + b, 0)),
+        borderColor: '#06B6D4',
+        backgroundColor: 'transparent',
+        borderWidth: 2,
+        tension: 0.4,
+        pointBackgroundColor: '#06B6D4',
+        pointRadius: 4,
+        yAxisID: 'y2',
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: {
+        labels: { color: '#94A3B8', font: { family: 'Inter', size: 12 }, boxWidth: 12, usePointStyle: true }
+      },
+      tooltip: {
+        backgroundColor: 'rgba(15,23,42,0.95)',
+        borderColor: 'rgba(99,102,241,0.3)',
+        borderWidth: 1,
+        titleColor: '#F1F5F9',
+        bodyColor: '#94A3B8',
+        padding: 12,
+      }
+    },
+    scales: {
+      x: { grid: { color: 'rgba(99,102,241,0.06)' }, ticks: { color: '#64748B', font: { family: 'Inter', size: 12 } } },
+      y: { grid: { color: 'rgba(99,102,241,0.06)' }, ticks: { color: '#64748B', font: { family: 'Inter', size: 12 } }, beginAtZero: true },
+      y2: { position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#06B6D4', font: { family: 'Inter', size: 11 } }, beginAtZero: true }
+    }
+  }
+});
+
+/* --------------------------------------------------------
+   Search & filter
+-------------------------------------------------------- */
+let currentStatusFilter = 'ALL';
+
+function setFilter(status) {
+  currentStatusFilter = status;
+  document.getElementById('status-filter').value = status;
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = document.getElementById('search-input').value.toLowerCase().trim();
+  const statusVal = document.getElementById('status-filter').value;
+  currentStatusFilter = statusVal;
+
+  let visible = 0;
+  document.querySelectorAll('.lead-row').forEach(row => {
+    const matchSearch = !q ||
+      row.dataset.name.includes(q) ||
+      row.dataset.company.includes(q) ||
+      row.dataset.country.includes(q) ||
+      row.dataset.email.includes(q) ||
+      row.dataset.title.includes(q);
+    const matchStatus = statusVal === 'ALL' || row.dataset.status === statusVal;
+    const show = matchSearch && matchStatus;
+    row.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+
+  document.getElementById('visible-count').textContent = `(${visible} shown)`;
+  document.getElementById('no-results').style.display = visible === 0 ? 'block' : 'none';
+}
+
+document.getElementById('search-input').addEventListener('input', applyFilters);
+document.getElementById('status-filter').addEventListener('change', applyFilters);
+
+// init count
+applyFilters();
+
+/* --------------------------------------------------------
+   Toast
+-------------------------------------------------------- */
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `dash-toast dash-toast-${type} dash-toast-show`;
+  setTimeout(() => t.classList.remove('dash-toast-show'), 3000);
+}
+
+/* --------------------------------------------------------
+   Sidebar counters helpers
+-------------------------------------------------------- */
+function refreshSidebarCounts() {
+  const rows = document.querySelectorAll('.lead-row');
+  const total = rows.length;
+  const active = [...rows].filter(r => r.dataset.status === 'ACTIVE').length;
+  document.getElementById('sb-total').textContent = total;
+  document.getElementById('sb-active').textContent = active;
+  document.getElementById('sb-inactive').textContent = total - active;
+  document.getElementById('m-total').textContent = total;
+  document.getElementById('m-active').textContent = active;
+  document.getElementById('visible-count').textContent = '';
+  applyFilters();
+}
+
+/* --------------------------------------------------------
+   Delete
+-------------------------------------------------------- */
+let pendingDeleteId = null;
+let pendingDeleteRow = null;
+
+document.getElementById('leads-body').addEventListener('click', e => {
+  const btn = e.target.closest('.action-del');
+  if (!btn) return;
+  pendingDeleteId = btn.dataset.id;
+  pendingDeleteRow = btn.closest('tr');
+  const name = pendingDeleteRow.querySelector('.td-name').textContent;
+  document.getElementById('confirm-name').textContent = name;
+  document.getElementById('confirm-modal').style.display = 'flex';
+});
+
+document.getElementById('confirm-cancel').addEventListener('click', () => {
+  document.getElementById('confirm-modal').style.display = 'none';
+  pendingDeleteId = null; pendingDeleteRow = null;
+});
+
+document.getElementById('confirm-ok').addEventListener('click', async () => {
+  if (!pendingDeleteId) return;
+  document.getElementById('confirm-modal').style.display = 'none';
+  try {
+    const res = await fetch(`/admin/leads/${pendingDeleteId}`, { method: 'DELETE' });
+    if (res.ok) {
+      pendingDeleteRow.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+      pendingDeleteRow.style.opacity = '0';
+      pendingDeleteRow.style.transform = 'translateX(30px)';
+      setTimeout(() => {
+        pendingDeleteRow.remove();
+        refreshSidebarCounts();
+        showToast('Lead deleted successfully.');
+      }, 300);
+    } else {
+      showToast('Failed to delete lead.', 'error');
+    }
+  } catch { showToast('Network error.', 'error'); }
+  pendingDeleteId = null; pendingDeleteRow = null;
+});
+
+/* --------------------------------------------------------
+   Status toggle (click the badge)
+-------------------------------------------------------- */
+document.getElementById('leads-body').addEventListener('click', async e => {
+  const badge = e.target.closest('.status-toggle');
+  if (!badge) return;
+  const id = badge.dataset.id;
+  try {
+    const res = await fetch(`/admin/leads/${id}/toggle`, { method: 'POST' });
+    if (res.ok) {
+      const { status } = await res.json();
+      badge.dataset.status = status;
+      badge.className = `badge status-toggle ${status === 'ACTIVE' ? 'badge-success' : 'badge-danger'}`;
+      badge.innerHTML = `<span class="dot ${status === 'ACTIVE' ? 'dot-active' : 'dot-inactive'}"></span>${status}`;
+      // update row data-status for filtering
+      badge.closest('tr').dataset.status = status;
+      refreshSidebarCounts();
+      showToast(`Status changed to ${status}.`);
+    }
+  } catch { showToast('Toggle failed.', 'error'); }
+});
+
+/* --------------------------------------------------------
+   Detail modal
+-------------------------------------------------------- */
+let modalCurrentId = null;
+
+document.getElementById('leads-body').addEventListener('click', e => {
+  const btn = e.target.closest('.action-view');
+  if (!btn) return;
+  const d = btn.dataset;
+  modalCurrentId = d.id;
+
+  const statusClass = d.status === 'ACTIVE' ? 'badge-success' : 'badge-danger';
+  const dotClass    = d.status === 'ACTIVE' ? 'dot-active' : 'dot-inactive';
+
+  document.getElementById('modal-body').innerHTML = `
+    <div class="modal-field"><span class="mf-label">Name</span><span class="mf-val">${d.name}</span></div>
+    <div class="modal-field"><span class="mf-label">Email</span><a class="mf-val" href="mailto:${d.email}" style="color:var(--primary);">${d.email}</a></div>
+    <div class="modal-field"><span class="mf-label">Phone</span><span class="mf-val">${d.phone || '—'}</span></div>
+    <div class="modal-field"><span class="mf-label">Company</span><span class="mf-val">${d.company || '—'}</span></div>
+    <div class="modal-field"><span class="mf-label">Country</span><span class="mf-val">${d.country || '—'}</span></div>
+    <div class="modal-field"><span class="mf-label">Job Title</span><span class="mf-val">${d.title || '—'}</span></div>
+    <div class="modal-field"><span class="mf-label">Received</span><span class="mf-val">${d.submitted}</span></div>
+    <div class="modal-field"><span class="mf-label">Status</span>
+      <span class="badge ${statusClass}"><span class="dot ${dotClass}"></span>${d.status}</span>
+    </div>
+    <div class="modal-enquiry">
+      <div class="mf-label" style="margin-bottom:8px;">Enquiry</div>
+      <p style="font-size:13px;line-height:1.65;color:var(--text-sec);">${d.details || '—'}</p>
+    </div>
+    <div id="reply-container" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-color); ${d.reply ? '' : 'display:none;'}">
+      <div class="mf-label" style="margin-bottom:8px;">
+        <i class="fas fa-reply" style="color:var(--cyan); margin-right: 5px;"></i> Admin Reply 
+        <span style="font-size: 11px; font-weight: 400; color: var(--text-muted); margin-left: 10px;">${d.repliedAt ? 'Replied ' + d.repliedAt : ''}</span>
+      </div>
+      <div id="reply-content" style="font-size:13px; line-height:1.65; color:var(--text-sec); background: var(--bg-body); padding: 12px; border-radius: 6px; border-left: 3px solid var(--cyan);">
+        ${d.reply || ''}
+      </div>
+    </div>
+    <div id="reply-form" style="display:none; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+      <div class="mf-label" style="margin-bottom:8px;">Send a Reply</div>
+      <textarea id="reply-textarea" style="width:100%; height:100px; padding:10px; border:1px solid var(--border-color); border-radius:6px; background:var(--bg-body); color:var(--text-main); font-family:inherit; font-size:13px; resize:vertical;" placeholder="Type your reply here..."></textarea>
+      <div style="margin-top:10px; display:flex; gap:10px;">
+        <button id="send-reply-btn" class="btn btn-primary btn-sm">Send Now</button>
+        <button id="cancel-reply-btn" class="btn btn-outline btn-sm">Cancel</button>
+      </div>
+    </div>
+  `;
+
+  const toggleBtn = document.getElementById('modal-toggle-btn');
+  toggleBtn.textContent = d.status === 'ACTIVE' ? 'Mark Inactive' : 'Mark Active';
+
+  document.getElementById('modal-reply-btn').style.display = d.reply ? 'none' : 'block';
+  document.getElementById('detail-modal').style.display = 'flex';
+});
+
+document.getElementById('modal-reply-btn').addEventListener('click', () => {
+  document.getElementById('reply-form').style.display = 'block';
+  document.getElementById('modal-reply-btn').style.display = 'none';
+  document.getElementById('reply-textarea').focus();
+});
+
+document.addEventListener('click', async e => {
+  if (e.target.id === 'cancel-reply-btn') {
+    document.getElementById('reply-form').style.display = 'none';
+    document.getElementById('modal-reply-btn').style.display = 'block';
+  }
+
+  if (e.target.id === 'send-reply-btn') {
+    const text = document.getElementById('reply-textarea').value.trim();
+    if (!text) {
+      showToast('Please enter a reply message.', 'error');
+      return;
+    }
+
+    try {
+      const res = await fetch(`/admin/leads/${modalCurrentId}/reply`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reply_text: text })
+      });
+
+      if (res.ok) {
+        showToast('Reply saved successfully.');
+        document.getElementById('reply-form').style.display = 'none';
+        
+        // Update the reply container in the modal
+        const container = document.getElementById('reply-container');
+        container.style.display = 'block';
+        container.querySelector('.mf-label span').textContent = 'Replied just now';
+        document.getElementById('reply-content').textContent = text;
+
+        // Update the table row data attributes and add the badge
+        const row = document.querySelector(`.lead-row[data-id="${modalCurrentId}"]`);
+        const btn = row.querySelector('.action-view');
+        row.dataset.reply = text;
+        btn.dataset.reply = text;
+        
+        const nameDiv = row.querySelector('.td-name');
+        if (!nameDiv.querySelector('.fa-reply')) {
+          const badge = document.createElement('span');
+          badge.className = 'badge badge-success';
+          badge.style = 'font-size: 10px; padding: 2px 6px; margin-left: 5px;';
+          badge.innerHTML = '<i class="fas fa-reply"></i>';
+          nameDiv.appendChild(badge);
+        }
+      } else {
+        showToast('Failed to save reply.', 'error');
+      }
+    } catch { showToast('Network error.', 'error'); }
+  }
+});
+
+document.getElementById('modal-toggle-btn').addEventListener('click', async () => {
+  if (!modalCurrentId) return;
+  try {
+    const res = await fetch(`/admin/leads/${modalCurrentId}/toggle`, { method: 'POST' });
+    if (res.ok) {
+      const { status } = await res.json();
+      // Update modal badge
+      const body = document.getElementById('modal-body');
+      const badge = body.querySelector('.badge');
+      if (badge) {
+        badge.className = `badge ${status === 'ACTIVE' ? 'badge-success' : 'badge-danger'}`;
+        badge.innerHTML = `<span class="dot ${status === 'ACTIVE' ? 'dot-active' : 'dot-inactive'}"></span>${status}`;
+      }
+      document.getElementById('modal-toggle-btn').textContent = status === 'ACTIVE' ? 'Mark Inactive' : 'Mark Active';
+      // Update table row
+      const rowBadge = document.querySelector(`.status-toggle[data-id="${modalCurrentId}"]`);
+      if (rowBadge) {
+        rowBadge.dataset.status = status;
+        rowBadge.className = `badge status-toggle ${status === 'ACTIVE' ? 'badge-success' : 'badge-danger'}`;
+        rowBadge.innerHTML = `<span class="dot ${status === 'ACTIVE' ? 'dot-active' : 'dot-inactive'}"></span>${status}`;
+        rowBadge.closest('tr').dataset.status = status;
+      }
+      refreshSidebarCounts();
+      showToast(`Status changed to ${status}.`);
+    }
+  } catch { showToast('Toggle failed.', 'error'); }
+});
+
+[document.getElementById('modal-close'), document.getElementById('modal-close2')].forEach(el => {
+  el.addEventListener('click', () => { document.getElementById('detail-modal').style.display = 'none'; });
+});
+
+// Close modals on backdrop click
+['detail-modal', 'confirm-modal', 'add-admin-modal', 'password-modal'].forEach(id => {
+  document.getElementById(id).addEventListener('click', e => {
+    if (e.target.id === id) e.target.style.display = 'none';
+  });
+});
+
+/* --------------------------------------------------------
+   Admin Management
+-------------------------------------------------------- */
+function showAddAdminModal() {
+  document.getElementById('add-admin-modal').style.display = 'flex';
+}
+
+function hideModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+async function saveNewAdmin() {
+  const user = document.getElementById('new-admin-user').value.trim();
+  const pass = document.getElementById('new-admin-pass').value.trim();
+  if (!user || !pass) return showToast('Username and password required', 'error');
+
+  try {
+    const res = await fetch('/admin/manage/add', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: user, password: pass })
+    });
+    if (res.ok) {
+      showToast('Admin added. Refreshing...');
+      setTimeout(() => location.reload(), 1000);
+    } else {
+      const data = await res.json();
+      showToast(data.error || 'Failed to add admin', 'error');
+    }
+  } catch { showToast('Network error', 'error'); }
+}
+
+let passwordTargetId = null;
+function showChangePasswordModal(id, user) {
+  passwordTargetId = id;
+  document.getElementById('pass-modal-user').textContent = user;
+  document.getElementById('new-pass-input').value = '';
+  document.getElementById('password-modal').style.display = 'flex';
+}
+
+document.getElementById('save-pass-btn').addEventListener('click', async () => {
+  const pass = document.getElementById('new-pass-input').value.trim();
+  if (!pass) return showToast('Password required', 'error');
+
+  try {
+    const res = await fetch('/admin/manage/password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ admin_id: passwordTargetId, new_password: pass })
+    });
+    if (res.ok) {
+      showToast('Password updated');
+      hideModal('password-modal');
+    } else {
+      showToast('Failed to update password', 'error');
+    }
+  } catch { showToast('Network error', 'error'); }
+});
+
+async function deleteAdmin(id, user) {
+  if (!confirm(`Are you sure you want to delete admin "${user}"?`)) return;
+
+  try {
+    const res = await fetch(`/admin/manage/${id}`, { method: 'DELETE' });
+    if (res.ok) {
+      showToast('Admin deleted');
+      document.querySelector(`.admin-row[data-id="${id}"]`).remove();
+    } else {
+      const data = await res.json();
+      showToast(data.error || 'Failed to delete admin', 'error');
+    }
+  } catch { showToast('Network error', 'error'); }
+}
+</script>
+</body>
+</html>

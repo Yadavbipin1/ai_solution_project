@@ -1,0 +1,20 @@
+# Python caching
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environments
+.env
+.venv/
+venv/
+ENV/
+
+# Database files
+ai_solution.db
+ai_solution.db-journal
+
+# Testing caches
+.pytest_cache/
+.coverage
+htmlcov/

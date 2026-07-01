@@ -1,0 +1,535 @@
+{% extends "base.html" %}
+{% block title %}Events & Conferences  AI-Solution{% endblock %}
+
+{% block head %}
+<style>
+  .past-events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 34px;
+  }
+  .past-event-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(99, 102, 241, 0.06);
+    transition: all var(--trans);
+  }
+  .past-event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--glow-b);
+    border-color: rgba(99, 102, 241, 0.28);
+  }
+  .past-event-image {
+    height: 190px;
+    overflow: hidden;
+  }
+  .past-event-image img,
+  .speaker-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .past-event-body {
+    padding: 22px;
+  }
+  .past-event-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .speaker-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .speaker-photo {
+    width: 100%;
+    height: 240px;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    position: relative;
+    background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(6,182,212,0.08));
+  }
+  .speaker-hover-box {
+    background: rgba(99, 102, 241, 0.06);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 0 16px;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.28s ease, transform 0.28s ease, max-height 0.28s ease, padding 0.28s ease;
+    text-align: left;
+    max-height: 0;
+    overflow: hidden;
+    margin-top: 0;
+  }
+  .speaker-card:hover .speaker-hover-box,
+  .speaker-card:focus-within .speaker-hover-box {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 180px;
+    padding: 16px;
+    margin-top: 14px;
+  }
+  .speaker-card:hover .speaker-name,
+  .speaker-card:focus-within .speaker-name {
+    color: var(--primary);
+  }
+  .speaker-photo-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(255,255,255,0.9);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .speaker-hover-box h5 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .speaker-hover-box p {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text-sec);
+    margin-bottom: 0;
+  }
+  .speaker-card:hover .speaker-avatar {
+    box-shadow: 0 0 0 4px rgba(99,102,241,0.12);
+  }
+  @media (max-width: 960px) {
+    .past-events-grid { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ============================================================
+     EVENT HERO
+     ============================================================ -->
+<section class="event-hero">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb-1" style="opacity:0.6;"></div>
+    <div class="grid-dots"></div>
+  </div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div style="text-align:center;margin-bottom:20px;" data-aos="fade-down">
+      <span class="section-label" style="justify-content:center;">Upcoming Events</span>
+    </div>
+
+    <div class="event-banner" data-aos="zoom-in">
+      <span class="event-date-tag"><i class="fas fa-calendar-alt"></i> &nbsp; OCTOBER 24–26, 2024 &nbsp; · &nbsp; SUNDERLAND, UK</span>
+      <h1 class="event-title-big">
+        Industrial <span class="grad-text">AI Summit</span>
+      </h1>
+      <p style="font-size:16px;color:var(--text-sec);max-width:540px;text-align:center;line-height:1.7;">The premier gathering for industrial automation leaders, AI engineers, and enterprise transformation executives.</p>
+      <div style="display:flex;gap:16px;margin-top:8px;flex-wrap:wrap;justify-content:center;">
+        <a href="#register" class="btn btn-primary">Register Now <i class="fas fa-arrow-right"></i></a>
+        <a href="#agenda" class="btn btn-outline">View Agenda <i class="fas fa-scroll"></i></a>
+      </div>
+    </div>
+
+    <!-- Quick stats -->
+    <div class="event-stats" data-aos="fade-up" data-aos-delay="200">
+      <div class="event-stat">
+        <div class="event-stat-icon"><i class="fas fa-users"></i></div>
+        <div class="event-stat-info">
+          <p>Expected Attendees</p>
+          <strong>500+</strong>
+        </div>
+      </div>
+      <div class="event-stat">
+        <div class="event-stat-icon"><i class="fas fa-microphone-alt"></i></div>
+        <div class="event-stat-info">
+          <p>Expert Speakers</p>
+          <strong>24</strong>
+        </div>
+      </div>
+      <div class="event-stat">
+        <div class="event-stat-icon"><i class="fas fa-calendar-check"></i></div>
+        <div class="event-stat-info">
+          <p>Days of Content</p>
+          <strong>3</strong>
+        </div>
+      </div>
+      <div class="event-stat">
+        <div class="event-stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+        <div class="event-stat-info">
+          <p>Workshops</p>
+          <strong>12</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     AGENDA
+     ============================================================ -->
+<section class="agenda-section" id="agenda">
+  <div class="container">
+    <div class="agenda-header" data-aos="fade-up">
+      <span class="day-tag"><i class="fas fa-calendar-day"></i> Day 01</span>
+      <h2 class="section-title">Logic <span class="grad-text">Foundation</span></h2>
+      <p class="section-subtitle">Deep technical sessions establishing core AI architecture principles for industrial deployments.</p>
+    </div>
+
+    <div class="timeline" data-aos="fade-up" data-aos-delay="100">
+      <div class="timeline-item">
+        <div class="timeline-time">09:00 AM</div>
+        <div class="timeline-line">
+          <div class="timeline-dot"></div>
+          <div class="timeline-connector"></div>
+        </div>
+        <div class="timeline-content">
+          <span class="badge badge-primary" style="margin-bottom:10px;">Keynote</span>
+          <h4>The Anatomy of Modern Industrial Systems</h4>
+          <p style="font-size:14px;color:var(--text-sec);margin:8px 0 12px;line-height:1.65;">An exploration of the converging forces reshaping industrial operations  from edge computing to sovereign AI deployment frameworks used by global leaders.</p>
+          <span class="timeline-location"><i class="fas fa-map-marker-alt"></i> MAIN HALL</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-time">11:30 AM</div>
+        <div class="timeline-line">
+          <div class="timeline-dot"></div>
+          <div class="timeline-connector"></div>
+        </div>
+        <div class="timeline-content">
+          <span class="badge badge-primary" style="margin-bottom:10px;">Technical Deep Dive</span>
+          <h4>Wireframe Architecture: Building Scalable AI Pipelines</h4>
+          <p style="font-size:14px;color:var(--text-sec);margin:8px 0 12px;line-height:1.65;">Hands-on exploration of ALINSIGHT's modular pipeline architecture, covering data ingestion, model serving, and real-time inference at scale.</p>
+          <span class="timeline-location"><i class="fas fa-map-marker-alt"></i> ROOM B</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-time">02:00 PM</div>
+        <div class="timeline-line">
+          <div class="timeline-dot"></div>
+          <div class="timeline-connector"></div>
+        </div>
+        <div class="timeline-content">
+          <span class="badge badge-primary" style="margin-bottom:10px;">Workshop</span>
+          <h4>Blueprinting Interactions: Human-AI Collaboration Models</h4>
+          <p style="font-size:14px;color:var(--text-sec);margin:8px 0 12px;line-height:1.65;">Practical workshop designing operator-AI interaction patterns that reduce cognitive load and accelerate decision-making in high-stakes industrial environments.</p>
+          <span class="timeline-location"><i class="fas fa-map-marker-alt"></i> STUDIO</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-time">04:30 PM</div>
+        <div class="timeline-line">
+          <div class="timeline-dot"></div>
+          <div class="timeline-connector"></div>
+        </div>
+        <div class="timeline-content">
+          <span class="badge badge-primary" style="margin-bottom:10px;">Panel</span>
+          <h4>Regulatory Frameworks for Industrial AI: A Global Perspective</h4>
+          <p style="font-size:14px;color:var(--text-sec);margin:8px 0 12px;line-height:1.65;">Industry leaders and policymakers discuss emerging compliance requirements across the EU AI Act, NIST frameworks, and sector-specific mandates.</p>
+          <span class="timeline-location"><i class="fas fa-map-marker-alt"></i> MAIN HALL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SPEAKERS
+     ============================================================ -->
+<section style="padding:80px 0;background:var(--bg-surface);">
+  <div class="container">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="section-label" style="justify-content:center;">Featured Speakers</span>
+      <h2 class="section-title">Industry Visionaries</h2>
+      <p class="section-subtitle" style="margin:0 auto;">24 world-class experts in industrial AI, automation, cybersecurity, and enterprise strategy.</p>
+    </div>
+
+    <div class="speakers-grid" data-aos="fade-up" data-aos-delay="100">
+      <div class="speaker-card" tabindex="0">
+        <div class="speaker-photo">
+          <span class="speaker-photo-badge">Keynote</span>
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80" alt="Dr. Aris Thorne" loading="lazy" />
+        </div>
+        <div class="speaker-hover-box">
+          <h5>Session focus</h5>
+          <p>Systems architecture, industrial AI governance, and platform design for large-scale deployments across manufacturing and energy.</p>
+        </div>
+        <div class="speaker-avatar">AT</div>
+        <h4 class="speaker-name">Dr. Aris Thorne</h4>
+        <p class="speaker-role">Lead System Architect<br /><span style="color:var(--cyan);font-size:12px;">ALINSIGHT Labs</span></p>
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;">
+          <span class="badge badge-primary">Architecture</span>
+        </div>
+      </div>
+
+      <div class="speaker-card" tabindex="0">
+        <div class="speaker-photo">
+          <span class="speaker-photo-badge">Strategy</span>
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80" alt="Elena Vane" loading="lazy" />
+        </div>
+        <div class="speaker-hover-box">
+          <h5>Session focus</h5>
+          <p>How industrial teams can translate technical telemetry into strategy, investment priorities, and measurable business outcomes.</p>
+        </div>
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#6C3AFF,#00D4FF);">EV</div>
+        <h4 class="speaker-name">Elena Vane</h4>
+        <p class="speaker-role">Information Strategist<br /><span style="color:var(--cyan);font-size:12px;">DataRobot Europe</span></p>
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;">
+          <span class="badge badge-primary">Strategy</span>
+        </div>
+      </div>
+
+      <div class="speaker-card" tabindex="0">
+        <div class="speaker-photo">
+          <span class="speaker-photo-badge">Workshop</span>
+          <img src="https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=900&q=80" alt="Marcus Con" loading="lazy" />
+        </div>
+        <div class="speaker-hover-box">
+          <h5>Session focus</h5>
+          <p>Designing interfaces that reduce operator friction, support fast decisions, and keep industrial workflows intuitive.</p>
+        </div>
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#0052FF,#6C3AFF);">MC</div>
+        <h4 class="speaker-name">Marcus Con</h4>
+        <p class="speaker-role">UX Logic Consultant<br /><span style="color:var(--cyan);font-size:12px;">UiPath Advisory</span></p>
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;">
+          <span class="badge badge-primary">UX & Design</span>
+        </div>
+      </div>
+
+      <div class="speaker-card" tabindex="0">
+        <div class="speaker-photo">
+          <span class="speaker-photo-badge">Infrastructure</span>
+          <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=900&q=80" alt="Sara Jenkins" loading="lazy" />
+        </div>
+        <div class="speaker-hover-box">
+          <h5>Session focus</h5>
+          <p>Infrastructure scaling, reliability engineering, and how to keep AI services stable under continuous operational demand.</p>
+        </div>
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#00D4FF,#10B981);">SJ</div>
+        <h4 class="speaker-name">Sara Jenkins</h4>
+        <p class="speaker-role">Core Infrastructure Lead<br /><span style="color:var(--cyan);font-size:12px;">C3.ai Enterprise</span></p>
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;">
+          <span class="badge badge-primary">Infrastructure</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:40px;" data-aos="fade-up" data-aos-delay="200">
+      <a href="/speakers" class="btn btn-outline">View All 24 Speakers <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAST EVENTS
+     ============================================================ -->
+<section style="padding:80px 0;">
+  <div class="container">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="section-label" style="justify-content:center;">Past Events</span>
+      <h2 class="section-title">Recent <span class="grad-text">Summits & Showcases</span></h2>
+      <p class="section-subtitle" style="margin:0 auto;">A snapshot of earlier ALINSIGHT gatherings, workshops, and industrial AI demonstrations.</p>
+    </div>
+
+    <div class="past-events-grid" data-aos="fade-up" data-aos-delay="100">
+      <article class="past-event-card">
+        <div class="past-event-image">
+          <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80" alt="Industrial AI Summit 2023" loading="lazy" />
+        </div>
+        <div class="past-event-body">
+          <div class="past-event-meta">
+            <span class="badge badge-primary">2023 Summit</span>
+            <span style="font-size:12px;color:var(--text-muted);">Sunderland, UK</span>
+          </div>
+          <h3 style="font-size:18px;font-weight:700;color:var(--text);margin-bottom:8px;">Industrial AI Summit 2023</h3>
+          <p style="font-size:14px;color:var(--text-sec);line-height:1.7;">Focused on predictive maintenance, edge inference, and early industrial AI adoption roadmaps for manufacturing leaders.</p>
+        </div>
+      </article>
+
+      <article class="past-event-card">
+        <div class="past-event-image">
+          <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80" alt="Automation workshop" loading="lazy" />
+        </div>
+        <div class="past-event-body">
+          <div class="past-event-meta">
+            <span class="badge badge-primary">Workshop</span>
+            <span style="font-size:12px;color:var(--text-muted);">Birmingham, UK</span>
+          </div>
+          <h3 style="font-size:18px;font-weight:700;color:var(--text);margin-bottom:8px;">Automation Leadership Workshop</h3>
+          <p style="font-size:14px;color:var(--text-sec);line-height:1.7;">A practical event for plant managers and operations teams covering workflow design, governance, and AI change management.</p>
+        </div>
+      </article>
+
+      <article class="past-event-card">
+        <div class="past-event-image">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80" alt="AI strategy forum" loading="lazy" />
+        </div>
+        <div class="past-event-body">
+          <div class="past-event-meta">
+            <span class="badge badge-primary">Forum</span>
+            <span style="font-size:12px;color:var(--text-muted);">London, UK</span>
+          </div>
+          <h3 style="font-size:18px;font-weight:700;color:var(--text);margin-bottom:8px;">AI Strategy Forum 2022</h3>
+          <p style="font-size:14px;color:var(--text-sec);line-height:1.7;">Executive sessions on data governance, risk controls, and enterprise adoption planning for industrial AI programs.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VENUE
+     ============================================================ -->
+<section class="venue-section">
+  <div class="container">
+    <div class="text-center mb-12" data-aos="fade-up">
+      <span class="section-label" style="justify-content:center;">Venue</span>
+      <h2 class="section-title">Where It All Happens</h2>
+    </div>
+
+    <div class="venue-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="venue-info">
+        <span class="badge badge-primary" style="margin-bottom:16px;"><i class="fas fa-map-marker-alt"></i> Venue Details</span>
+        <h3>Grand Blueprint Hall</h3>
+        <p style="margin-bottom:20px;">128 Architecture Blvd, Grid City, Sunderland, SR1 4NE</p>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:36px;height:36px;background:rgba(0,82,255,0.12);border-radius:8px;display:grid;place-items:center;color:var(--cyan);flex-shrink:0;">
+              <i class="fas fa-subway"></i>
+            </div>
+            <span style="font-size:14px;color:var(--text-sec);">Easy Access via Central Transit Line  5 min walk from Grid City Station</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:36px;height:36px;background:rgba(0,82,255,0.12);border-radius:8px;display:grid;place-items:center;color:var(--cyan);flex-shrink:0;">
+              <i class="fas fa-parking"></i>
+            </div>
+            <span style="font-size:14px;color:var(--text-sec);">On-site parking available  300 spaces, EV charging stations included</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:36px;height:36px;background:rgba(0,82,255,0.12);border-radius:8px;display:grid;place-items:center;color:var(--cyan);flex-shrink:0;">
+              <i class="fas fa-wifi"></i>
+            </div>
+            <span style="font-size:14px;color:var(--text-sec);">Enterprise-grade 10 Gbps WiFi throughout all halls and studios</span>
+          </div>
+        </div>
+
+        <div style="margin-top:28px;">
+          <a href="#register" class="btn btn-primary">Register for Summit <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="venue-map">
+        <div class="venue-map-icon"><i class="fas fa-map-marked-alt"></i></div>
+        <h4>MAP VIEW: GRID CITY</h4>
+        <p style="max-width:220px;margin:0 auto;">Grand Blueprint Hall<br />128 Architecture Blvd</p>
+        <div style="margin-top:16px;padding:16px 24px;background:rgba(0,82,255,0.1);border:1px solid rgba(0,82,255,0.2);border-radius:10px;font-size:13px;color:var(--text-sec);">
+          <i class="fas fa-car" style="color:var(--cyan);margin-right:6px;"></i> On-site Parking Available<br />
+          <i class="fas fa-train" style="color:var(--cyan);margin-right:6px;margin-top:8px;display:inline-block;"></i> Easy Access via Transit
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:64px 0;">
+  <div class="container">
+    <div class="cta-banner" data-aos="fade-up">
+      <span class="section-label" style="justify-content:center;">Secure Your Spot</span>
+      <h2>Don't Miss <span class="grad-text">Industrial AI Summit 2024</span></h2>
+      <p>Early-bird registration closes September 30. Limited seats for workshops available.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="#register" class="btn btn-primary btn-lg">Register Now <i class="fas fa-ticket-alt"></i></a>
+        <a href="/contact" class="btn btn-outline btn-lg">Contact Organizers</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION FORM -->
+<section style="padding:48px 0 80px;" id="register">
+  <div class="container">
+    <div class="text-center mb-12" data-aos="fade-up">
+      <span class="section-label" style="justify-content:center;">Register</span>
+      <h2 class="section-title">Event <span class="grad-text">Registration</span></h2>
+      <p class="section-subtitle" style="margin:0 auto;">Reserve your place for the Industrial AI Summit. Choose ticket type and provide your details below.</p>
+    </div>
+
+    <div class="contact-form-wrap" data-aos="fade-up" style="max-width:980px;margin:0 auto;padding:32px;">
+      {% if reg_success %}
+      <div class="success-msg">
+        <i class="fas fa-check-circle" style="font-size:18px;"></i>
+        <div>
+          <strong>Registration received!</strong><br />
+          <span style="font-size:13px;font-weight:normal;">We'll email your confirmation and ticket details shortly.</span>
+        </div>
+      </div>
+      {% elif reg_error %}
+      <div class="login-error" style="margin-bottom:16px;">
+        <i class="fas fa-exclamation-circle"></i> {{ reg_error }}
+      </div>
+      {% endif %}
+
+      <form method="POST" action="/events/register">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="name">Full Name *</label>
+            <input class="form-input" type="text" id="name" name="name" placeholder="Jane Doe" required />
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email Address *</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="jane@example.com" required />
+          </div>
+
+          <div class="form-field">
+            <label for="phone">Phone Number</label>
+            <input class="form-input" type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" />
+          </div>
+
+          <div class="form-field">
+            <label for="company">Company</label>
+            <input class="form-input" type="text" id="company" name="company" placeholder="Acme Corp" />
+          </div>
+
+          <div class="form-field">
+            <label for="ticket_type">Ticket Type</label>
+            <select class="form-input" id="ticket_type" name="ticket_type">
+              <option>General</option>
+              <option>Workshop</option>
+              <option>VIP</option>
+            </select>
+          </div>
+
+          <div class="form-field full">
+            <label for="notes">Notes / Requirements</label>
+            <textarea class="form-input" id="notes" name="notes" rows="3" placeholder="Any accessibility or dietary requirements, workshop preferences, questions..." ></textarea>
+          </div>
+
+          <div class="form-field full">
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;letter-spacing:0.08em;">REGISTER &nbsp;<i class="fas fa-ticket-alt"></i></button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

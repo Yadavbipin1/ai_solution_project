@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% block title %}Blog & Technical Insights — AI-Solution{% endblock %}
+
+{% block content %}
+
+<!-- ============================================================
+     BLOG HERO
+     ============================================================ -->
+<section class="blog-hero">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb-1" style="opacity:0.4;"></div>
+    <div class="grid-dots"></div>
+  </div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div data-aos="fade-up">
+      <span class="section-label" style="justify-content:center;">Knowledge Base</span>
+    </div>
+    <h1 class="section-title" style="text-align:center;font-size:clamp(32px,4.5vw,58px);" data-aos="fade-up" data-aos-delay="100">
+      Technical <span class="grad-text">Briefs &amp; Insights</span>
+    </h1>
+    <p class="section-subtitle" style="text-align:center;margin:0 auto;" data-aos="fade-up" data-aos-delay="200">
+      Deep-dive analyses, field research, and architectural frameworks from ALINSIGHT's engineering and strategy teams.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     BLOG LAYOUT
+     ============================================================ -->
+<div class="container">
+  <div class="blog-layout">
+    <!-- Main feed -->
+    <div>
+      <!-- Featured Article -->
+      <div class="featured-article" data-aos="fade-up">
+        <div class="featured-img">
+        <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80" alt="Power grid utility management" loading="lazy" />
+      </div>
+        <div class="featured-body">
+          <div class="featured-meta">
+            <span class="badge badge-primary">FEATURED</span>
+            <span class="badge" style="background:rgba(245,158,11,0.1);color:#F59E0B;border-color:rgba(245,158,11,0.2);">UTILITY MANAGEMENT</span>
+            <span style="font-size:12px;color:var(--text-muted);">March 12, 2024 &nbsp;·&nbsp; 8 min read</span>
+          </div>
+          <h2>The Future of Utility Management: How AI is Rewriting the Operational Playbook for Energy Grids</h2>
+          <p>As aging grid infrastructure collides with surging renewable intermittency, utility operators face an inflection point. This deep-dive examines how ALINSIGHT's predictive intelligence layer is enabling grid operators to move from reactive maintenance to fully autonomous, self-healing infrastructure management — cutting operational costs by an average of 34% while improving reliability metrics across the board.</p>
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:36px;height:36px;background:var(--grad);border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:13px;">MT</div>
+              <div>
+                <p style="font-size:13px;font-weight:600;color:var(--text);">Marcus Thorne</p>
+                <p style="font-size:11px;color:var(--text-muted);">Principal Research Engineer</p>
+              </div>
+            </div>
+            <a href="#" class="btn btn-primary btn-sm">Read Full Article <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article List -->
+      <div class="article-list" data-aos="fade-up" data-aos-delay="100">
+        <!-- Article 1 -->
+        <div class="article-card">
+          <div class="article-thumb"><i class="fas fa-bolt"></i></div>
+          <div class="article-info">
+            <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+              <span class="badge badge-primary">SYSTEMS</span>
+            </div>
+            <h4>Advanced Load Balancing Protocols for Distributed Power Grids</h4>
+            <p style="font-size:13px;color:var(--text-sec);margin:6px 0 10px;line-height:1.6;">An examination of dynamic load distribution algorithms that reduce transmission losses by 22% while maintaining frequency stability across heterogeneous grid topologies.</p>
+            <div class="article-meta">
+              <span style="font-size:12px;color:var(--text-muted);"><i class="fas fa-user" style="margin-right:4px;"></i>Sarah Chen</span>
+              <span style="font-size:12px;color:var(--text-muted);"><i class="fas fa-clock" style="margin-right:4px;"></i>5 days ago</span>
+              <span style="font-size:12px;color:var(--text-muted);"><i class="fas fa-book-open" style="margin-right:4px;"></i>6 min read</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Article 2 -->
+        <div class="article-card">
+          <div class="article-thumb"><i class="fas fa-shield-alt"></i></div>
+          <div class="article-info">
+            <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+              <span class="badge badge-primary">SECURITY</span>
+            </div>
+            <h4>Zero-Trust Architecture in Industrial Control Systems</h4>
+            <p style="font-size:13px;color:var(--text-sec);margin:6px 0 10px;line-height:1.6;">How applying zero-trust principles to OT networks fundamentally changes the threat landscape calculus for critical infrastructure operators and why legacy perimeter defenses are no longer sufficient.</p>
+            <div class="article-meta">
+              <span style="font-size:12px;color:var(--text-muted);"><i class="fas fa-user" style="margin-right:4px;"></i>David Miller</span>
+              <span style="font-size:12px;color:var(--text-muted);"><i class="fas fa-clock" style="margin-right:4px;"></i>1 week ago</span>
+              <span style="font-size:12px;color:var(--text-muted);"><i class="fas fa-book-open" style="margin-right:4px;"></i>9 min read</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Article 3 -->
+        <div class="article-card">
+          <div class="article-thumb"><i class="fas fa-hard-hat"></i></div>
+          <div class="article-info">
+            <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+              <span class="badge badge-primary">OPERATIONS</span>
+            </div>
+            <h4>Mitigating Workforce Risks in Extreme Field Operations</h4>
+            <p style="font-size:13px;color:var(--text-sec);margin:6px 0 10px;line-height:1.6;">AI-assisted risk profiling, real-time environmental monitoring, and automated safety protocol enforcement are transforming how operators protect field workers in hazardous industrial zones.</p>
+            <div class="article-meta">
+              <span style="font-size:12px;color:var(--text-muted);"><i class="fas fa-user" style="margin-right:4px;"></i>Johnathan Blake</span>
+              <span style="font-size:12px;color:var(--text-muted);"><i class="fas fa-clock" style="margin-right:4px;"></i>2 weeks ago</span>
+              <span style="font-size:12px;color:var(--text-muted);"><i class="fas fa-book-open" style="margin-right:4px;"></i>7 min read</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Article 4 -->
+        <div class="article-card">
+          <div class="article-thumb"><i class="fas fa-water"></i></div>
+          <div class="article-info">
+            <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+              <span class="badge badge-primary">SUSTAINABILITY</span>
+            </div>
+            <h4>Optimizing Water Treatment Lifecycles via Predictive Analytics</h4>
+            <p style="font-size:13px;color:var(--text-sec);margin:6px 0 10px;line-height:1.6;">Deploying ALINSIGHT's sensor fusion and predictive models across water treatment networks has yielded a 28% reduction in chemical usage and 19% energy savings — without compromising safety standards.</p>
+            <div class="article-meta">
+              <span style="font-size:12px;color:var(--text-muted);"><i class="fas fa-user" style="margin-right:4px;"></i>Elena Rodriguez</span>
+              <span style="font-size:12px;color:var(--text-muted);"><i class="fas fa-clock" style="margin-right:4px;"></i>3 weeks ago</span>
+              <span style="font-size:12px;color:var(--text-muted);"><i class="fas fa-book-open" style="margin-right:4px;"></i>11 min read</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Load more -->
+      <div style="text-align:center;margin-top:36px;" data-aos="fade-up">
+        <button class="btn btn-outline">Load More Articles <i class="fas fa-chevron-down"></i></button>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="blog-sidebar" data-aos="fade-left" data-aos-delay="200">
+      <!-- Search -->
+      <div class="sidebar-widget">
+        <h4><i class="fas fa-search" style="margin-right:8px;"></i>Archive Search</h4>
+        <div class="search-input-wrap">
+          <input type="text" class="form-input" placeholder="Search articles..." />
+          <i class="fas fa-search"></i>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="sidebar-widget">
+        <h4><i class="fas fa-folder" style="margin-right:8px;"></i>Category Index</h4>
+        <div class="category-list">
+          <div class="category-item">
+            <span>System Management</span>
+            <span class="category-count">24</span>
+          </div>
+          <div class="category-item">
+            <span>Grid Infrastructure</span>
+            <span class="category-count">18</span>
+          </div>
+          <div class="category-item">
+            <span>Network Security</span>
+            <span class="category-count">12</span>
+          </div>
+          <div class="category-item">
+            <span>Regulatory Policy</span>
+            <span class="category-count">09</span>
+          </div>
+          <div class="category-item">
+            <span>Sustainability</span>
+            <span class="category-count">07</span>
+          </div>
+          <div class="category-item">
+            <span>Predictive AI</span>
+            <span class="category-count">15</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Most Cited -->
+      <div class="sidebar-widget">
+        <h4><i class="fas fa-fire" style="margin-right:8px;"></i>Most Cited</h4>
+        <div class="cited-list">
+          <div class="cited-item"><i class="fas fa-circle"></i>Smart Meter Tracking Log: Q3 2024 Performance Report</div>
+          <div class="cited-item"><i class="fas fa-circle"></i>High-Performance Sensor Fusion in Sub-Station Networks</div>
+          <div class="cited-item"><i class="fas fa-circle"></i>Latency Optimization for Real-Time Grid Telemetry</div>
+          <div class="cited-item"><i class="fas fa-circle"></i>SCADA Modernization: A Step-by-Step Integration Guide</div>
+          <div class="cited-item"><i class="fas fa-circle"></i>EU AI Act Compliance Roadmap for Critical Infrastructure</div>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="sidebar-widget" style="background:linear-gradient(135deg,rgba(0,82,255,0.12),rgba(0,212,255,0.06));border-color:rgba(0,82,255,0.25);">
+        <h4 style="color:var(--cyan);">Subscribe to Briefs</h4>
+        <p style="font-size:13px;color:var(--text-sec);margin-bottom:16px;line-height:1.6;">Get technical articles delivered to your inbox every two weeks.</p>
+        <input type="email" class="form-input" placeholder="professional@email.com" style="margin-bottom:10px;" />
+        <button class="btn btn-primary" style="width:100%;justify-content:center;">Subscribe <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+{% endblock %}

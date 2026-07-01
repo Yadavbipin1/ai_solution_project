@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+{% block title %}Product & Capabilities  AI-Solution{% endblock %}
+
+{% block content %}
+
+<!-- ============================================================
+     PRODUCT HERO
+     ============================================================ -->
+<section class="product-hero">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb-1" style="opacity:0.5;"></div>
+    <div class="grid-dots"></div>
+  </div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div data-aos="fade-up">
+      <span class="section-label" style="justify-content:center;">ALINSIGHT Platform</span>
+    </div>
+    <h1 class="section-title" style="font-size:clamp(36px,5vw,64px);text-align:center;" data-aos="fade-up" data-aos-delay="100">
+      Enterprise Core <span class="grad-text">Capabilities</span>
+    </h1>
+    <p class="section-subtitle" style="text-align:center;margin:0 auto 48px;" data-aos="fade-up" data-aos-delay="200">
+      Purpose-built for industrial environments demanding extreme reliability, security, and operational intelligence.
+    </p>
+
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;" data-aos="fade-up" data-aos-delay="300">
+      <a href="/contact" class="btn btn-primary btn-lg">Start Free Trial <i class="fas fa-rocket"></i></a>
+      <a href="#pricing" class="btn btn-outline btn-lg">See Pricing <i class="fas fa-tag"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CAPABILITIES
+     ============================================================ -->
+<section>
+  <div class="container">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="section-label" style="justify-content:center;">Core Capabilities</span>
+      <h2 class="section-title">Built for Mission-Critical<br /><span class="grad-text">Industrial Operations</span></h2>
+    </div>
+
+    <div class="capabilities-grid" data-aos="fade-up" data-aos-delay="100">
+      <!-- Card 1 -->
+      <div class="capability-card">
+        <div class="cap-icon"><i class="fas fa-expand-arrows-alt"></i></div>
+        <div class="cap-body">
+          <h3>Dynamic Scaling</h3>
+          <p>Optimized for high-concurrency environments. ALINSIGHT's elastic compute architecture automatically provisions and de-provisions resources in response to live operational demand  zero manual intervention required.</p>
+          <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="badge badge-primary">Auto-scaling</span>
+            <span class="badge badge-primary">Load Balancing</span>
+            <span class="badge badge-primary">Edge Compute</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="capability-card">
+        <div class="cap-icon"><i class="fas fa-shield-alt"></i></div>
+        <div class="cap-body">
+          <h3>Security Matrix</h3>
+          <p>End-to-end encryption protocols active across every data stream. Zero-trust network segmentation, role-based access controls, and real-time threat detection protect your industrial control systems from evolving attack vectors.</p>
+          <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="badge badge-primary">Zero-Trust</span>
+            <span class="badge badge-primary">E2E Encryption</span>
+            <span class="badge badge-primary">SOC 2 Type II</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="capability-card">
+        <div class="cap-icon"><i class="fas fa-chart-area"></i></div>
+        <div class="cap-body">
+          <h3>Visual Analytics</h3>
+          <p>Real-time telemetry and reporting at your fingertips. Adaptive dashboards surface anomalies, trends, and predictive maintenance alerts across every asset in your operational network  from turbines to water pumps.</p>
+          <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="badge badge-primary">Real-time</span>
+            <span class="badge badge-primary">Predictive AI</span>
+            <span class="badge badge-primary">Custom Reports</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="capability-card">
+        <div class="cap-icon"><i class="fas fa-plug"></i></div>
+        <div class="cap-body">
+          <h3>Seamless API</h3>
+          <p>Plug-and-play architectural nodes compatible with all major SCADA, DCS, MES, and ERP systems. Our Universal API gateway handles protocol translation, data normalization, and real-time bi-directional data flow.</p>
+          <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="badge badge-primary">REST & GraphQL</span>
+            <span class="badge badge-primary">OPC-UA</span>
+            <span class="badge badge-primary">MQTT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ADDITIONAL FEATURES
+     ============================================================ -->
+<section style="padding:0 0 96px;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+      <div class="card" data-aos="fade-up">
+        <div style="width:44px;height:44px;background:rgba(0,82,255,0.1);border-radius:10px;display:grid;place-items:center;font-size:18px;color:var(--cyan);margin-bottom:16px;">
+          <i class="fas fa-brain"></i>
+        </div>
+        <h4 style="font-size:16px;font-weight:700;margin-bottom:8px;">Predictive Maintenance</h4>
+        <p style="font-size:13px;color:var(--text-sec);line-height:1.65;">ML models trained on 10M+ asset failure events predict faults up to 14 days in advance.</p>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="80">
+        <div style="width:44px;height:44px;background:rgba(0,82,255,0.1);border-radius:10px;display:grid;place-items:center;font-size:18px;color:var(--cyan);margin-bottom:16px;">
+          <i class="fas fa-robot"></i>
+        </div>
+        <h4 style="font-size:16px;font-weight:700;margin-bottom:8px;">Autonomous Workflows</h4>
+        <p style="font-size:13px;color:var(--text-sec);line-height:1.65;">Trigger automated remediation playbooks when anomalies are detected  no human lag.</p>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="160">
+        <div style="width:44px;height:44px;background:rgba(0,82,255,0.1);border-radius:10px;display:grid;place-items:center;font-size:18px;color:var(--cyan);margin-bottom:16px;">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <h4 style="font-size:16px;font-weight:700;margin-bottom:8px;">Sustainability Metrics</h4>
+        <p style="font-size:13px;color:var(--text-sec);line-height:1.65;">Track energy consumption, carbon footprint, and ESG KPIs in real-time across all sites.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRICING TABLE
+     ============================================================ -->
+<section class="pricing-section" id="pricing" style="background:var(--bg-surface);">
+  <div class="container">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="section-label" style="justify-content:center;">Pricing Tiers</span>
+      <h2 class="section-title">Technical Specifications<br /><span class="grad-text">Comparison</span></h2>
+      <p class="section-subtitle" style="margin:0 auto;">Transparent, performance-based pricing aligned with your operational scale and mission requirements.</p>
+    </div>
+
+    <div style="overflow-x:auto;" data-aos="fade-up" data-aos-delay="100">
+      <table class="pricing-table">
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>
+              STANDARD<br />
+              <span class="price-tag">$99 / month</span>
+            </th>
+            <th class="highlight">
+              PROFESSIONAL<br />
+              <span class="price-tag" style="color:var(--cyan);">$299 / month</span>
+            </th>
+            <th>
+              ENTERPRISE<br />
+              <span class="price-tag">Custom pricing</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><i class="fas fa-tachometer-alt" style="color:var(--text-muted);margin-right:8px;"></i>Latency Response</td>
+            <td>&lt; 150ms</td>
+            <td class="highlight">&lt; 50ms</td>
+            <td>&lt; 10ms</td>
+          </tr>
+          <tr>
+            <td><i class="fas fa-database" style="color:var(--text-muted);margin-right:8px;"></i>Data Throughput</td>
+            <td>10 GB/s</td>
+            <td class="highlight">100 GB/s</td>
+            <td>Unlimited</td>
+          </tr>
+          <tr>
+            <td><i class="fas fa-server" style="color:var(--text-muted);margin-right:8px;"></i>Node Redundancy</td>
+            <td>2-Way</td>
+            <td class="highlight">4-Way</td>
+            <td>GeoMesh</td>
+          </tr>
+          <tr>
+            <td><i class="fas fa-headset" style="color:var(--text-muted);margin-right:8px;"></i>Support Tier</td>
+            <td>Standard</td>
+            <td class="highlight">Priority</td>
+            <td>Dedicated</td>
+          </tr>
+          <tr>
+            <td><i class="fas fa-shield-alt" style="color:var(--text-muted);margin-right:8px;"></i>Security Level</td>
+            <td>TLS 1.3</td>
+            <td class="highlight">Zero-Trust</td>
+            <td>Air-Gap Ready</td>
+          </tr>
+          <tr>
+            <td><i class="fas fa-plug" style="color:var(--text-muted);margin-right:8px;"></i>API Integrations</td>
+            <td>Up to 10</td>
+            <td class="highlight">Up to 50</td>
+            <td>Unlimited</td>
+          </tr>
+          <tr>
+            <td><i class="fas fa-brain" style="color:var(--text-muted);margin-right:8px;"></i>AI Model Access</td>
+            <td>Core Models</td>
+            <td class="highlight">Advanced Models</td>
+            <td>Custom + Fine-tuning</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td><a href="/contact" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">Get Started</a></td>
+            <td class="highlight"><a href="/contact" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">Get Started</a></td>
+            <td><a href="/contact" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">Contact Sales</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="text-align:center;font-size:13px;color:var(--text-muted);margin-top:24px;">
+      All plans include 99.9% uptime SLA, GDPR compliance, and 14-day free trial. No credit card required.
+    </p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:96px 0;">
+  <div class="container">
+    <div class="cta-banner" data-aos="fade-up">
+      <span class="section-label" style="justify-content:center;">Get Started Today</span>
+      <h2>Deploy ALINSIGHT in <span class="grad-text">Under 48 Hours</span></h2>
+      <p>Our enterprise integration team handles the full deployment, configuration, and onboarding  you focus on your operations.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="/contact" class="btn btn-primary btn-lg">Request Integration <i class="fas fa-arrow-right"></i></a>
+        <a href="/contact" class="btn btn-outline btn-lg">Talk to Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

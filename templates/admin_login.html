@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Management Login — AI-Solution</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}" />
+</head>
+<body>
+<div class="admin-login-page">
+  <div class="login-card">
+    <!-- Logo -->
+    <div class="login-logo">
+      <div class="login-logo-icon">A</div>
+      <h2>System Management Login</h2>
+      <p>ALINSIGHT Administrative Portal</p>
+    </div>
+
+    {% if error %}
+    <div class="login-error">
+      <i class="fas fa-exclamation-triangle"></i>
+      {{ error }}
+    </div>
+    {% endif %}
+
+    <!-- Form -->
+    <form method="POST" action="/admin/login" class="login-form">
+      <div class="login-field">
+        <label for="username">Administrative ID</label>
+        <div class="input-wrap">
+          <i class="fas fa-user input-icon"></i>
+          <input type="text" id="username" name="username" placeholder="Enter your administrative ID" required autocomplete="username" />
+        </div>
+      </div>
+
+      <div class="login-field">
+        <label for="password">Secure Password</label>
+        <div class="input-wrap">
+          <i class="fas fa-lock input-icon"></i>
+          <input type="password" id="password" name="password" placeholder="Enter secure password" required autocomplete="current-password" />
+        </div>
+      </div>
+
+      <div class="login-options">
+        <label class="login-checkbox">
+          <input type="checkbox" name="remember" /> Keep me logged in for 24 hours
+        </label>
+        <a href="#" class="login-forgot">Forgot Password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;letter-spacing:0.06em;font-size:14px;">
+        <i class="fas fa-sign-in-alt"></i> ACCESS SYSTEM
+      </button>
+
+      <div class="login-warning">
+        <i class="fas fa-shield-alt"></i>
+        Internal access only. Unauthorized access is prohibited and monitored.
+      </div>
+    </form>
+
+    <div class="login-version">
+      System Build &nbsp;
+      <span class="version-tag"><i class="fas fa-circle" style="font-size:6px;"></i> v4.2.0-stable</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

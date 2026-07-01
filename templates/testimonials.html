@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+{% block title %}Testimonials & Reviews — AI-Solution{% endblock %}
+
+{% block head %}
+<style>
+  .testimonial-hero {
+    padding: 140px 0 64px;
+    text-align: center;
+    background: linear-gradient(160deg, #F8FAFF 0%, #EEF2FF 52%, #ECFEFF 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .testimonial-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(99,102,241,0.08) 1px, transparent 1px);
+    background-size: 34px 34px;
+    pointer-events: none;
+  }
+  .testimonial-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(320px, 380px);
+    gap: 28px;
+    align-items: start;
+    margin-top: 40px;
+  }
+  .testimonial-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 8px 36px rgba(99, 102, 241, 0.08);
+  }
+  .review-accordion summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    cursor: pointer;
+  }
+  .review-accordion summary::-webkit-details-marker { display: none; }
+  .review-accordion[open] .accordion-icon { transform: rotate(45deg); }
+  .accordion-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--primary);
+    transition: transform var(--trans);
+    flex-shrink: 0;
+  }
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 30px;
+  }
+  .testimonial-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 4px 24px rgba(99, 102, 241, 0.06);
+    transition: all var(--trans);
+  }
+  .testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--glow-b); border-color: rgba(99, 102, 241, 0.28); }
+  .testimonial-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .avatar-chip {
+    width: 48px; height: 48px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--grad);
+    color: #fff; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .rating-stars { display: inline-flex; gap: 3px; color: #F59E0B; font-size: 13px; }
+  .pagination-wrap { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
+  .page-link {
+    min-width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-sec);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    font-weight: 600;
+    transition: all var(--trans);
+  }
+  .page-link:hover { border-color: rgba(99, 102, 241, 0.28); color: var(--primary); box-shadow: var(--glow-b); }
+  .page-link.active { background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 10px 28px rgba(99, 102, 241, 0.3); }
+  .page-link.disabled { opacity: 0.45; pointer-events: none; }
+  @media (max-width: 900px) {
+    .testimonial-hero-grid, .testimonial-grid { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="testimonial-hero">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb-1" style="opacity:0.45;"></div>
+    <div class="hero-orb hero-orb-2" style="opacity:0.25;"></div>
+    <div class="grid-dots"></div>
+  </div>
+
+  <div class="container" style="position:relative;z-index:1;">
+    <div data-aos="fade-up">
+      <span class="section-label" style="justify-content:center;">Customer Stories</span>
+    </div>
+    <h1 class="section-title" style="text-align:center;font-size:clamp(34px,5vw,60px);" data-aos="fade-up" data-aos-delay="100">
+      Testimonials &amp; <span class="grad-text">Reviews</span>
+    </h1>
+    <p class="section-subtitle" style="text-align:center;margin:0 auto;" data-aos="fade-up" data-aos-delay="200">
+      Browse verified customer feedback and share your own experience with the ALINSIGHT platform.
+    </p>
+
+    <div class="testimonial-hero-grid">
+      <div class="testimonial-panel" data-aos="fade-right" data-aos-delay="120">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px;">
+          <div>
+            <span class="badge badge-primary">Browse Reviews</span>
+            <h2 style="font-size:24px;font-weight:700;margin-top:14px;color:var(--text);text-align:left;">What customers are saying</h2>
+          </div>
+          <div style="text-align:right;">
+            <p style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">Total reviews</p>
+            <p style="font-size:30px;font-weight:800;color:var(--primary);line-height:1;">{{ total_testimonials }}</p>
+          </div>
+        </div>
+
+        <div class="testimonial-grid">
+          {% for review in reviews %}
+          <article class="testimonial-card" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 50 }}">
+            <div class="testimonial-meta">
+              <div class="avatar-chip">{{ review.name[:1] | upper }}</div>
+              <div>
+                <h3 style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px;">{{ review.name }}</h3>
+                <p style="font-size:12px;color:var(--text-muted);">{{ review.role or 'Customer' }}{% if review.company %} · {{ review.company }}{% endif %}</p>
+              </div>
+            </div>
+
+            <div class="rating-stars" aria-label="{{ review.rating }} out of 5 stars">
+              {% for _ in range(review.rating) %}<i class="fas fa-star"></i>{% endfor %}
+              {% for _ in range(5 - review.rating) %}<i class="far fa-star"></i>{% endfor %}
+            </div>
+
+            <h4 style="font-size:16px;font-weight:700;margin:14px 0 10px;color:var(--text);">{{ review.title }}</h4>
+            <p style="font-size:14px;color:var(--text-sec);line-height:1.7;">{{ review.review }}</p>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:14px;">Submitted {{ review.submitted_at|time_ago }}</p>
+          </article>
+          {% endfor %}
+        </div>
+
+        <div class="pagination-wrap">
+          <a class="page-link {% if current_page == 1 %}disabled{% endif %}" href="/testimonials?page={{ current_page - 1 }}">Previous</a>
+          {% for page_number in range(1, total_pages + 1) %}
+            <a class="page-link {% if page_number == current_page %}active{% endif %}" href="/testimonials?page={{ page_number }}">{{ page_number }}</a>
+          {% endfor %}
+          <a class="page-link {% if current_page == total_pages %}disabled{% endif %}" href="/testimonials?page={{ current_page + 1 }}">Next</a>
+        </div>
+      </div>
+
+      <aside class="testimonial-panel" data-aos="fade-left" data-aos-delay="160">
+        <span class="section-label">Leave Us a Review</span>
+        <h2 style="font-size:24px;font-weight:700;margin-bottom:10px;color:var(--text);text-align:left;">Share your experience</h2>
+        <p style="font-size:14px;color:var(--text-sec);margin-bottom:18px;line-height:1.7;">Open the section below to send a review. We use the feedback to improve the product and highlight customer outcomes.</p>
+
+        {% if success %}
+        <div class="success-msg" style="margin-bottom:18px;">
+          <i class="fas fa-check-circle" style="font-size:18px;"></i>
+          <div>
+            <strong>Review submitted successfully!</strong><br />
+            <span style="font-size:13px;font-weight:normal;">Thank you for sharing your feedback.</span>
+          </div>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="login-error" style="margin-bottom:18px;">
+          <i class="fas fa-exclamation-circle"></i> {{ error }}
+        </div>
+        {% endif %}
+
+        <details class="review-accordion" open>
+          <summary>
+            <div>
+              <p style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">Expandable section</p>
+              <h3 style="font-size:18px;font-weight:700;color:var(--text);">Leave us a review</h3>
+            </div>
+            <div class="accordion-icon"><i class="fas fa-plus"></i></div>
+          </summary>
+
+          <div style="margin-top:22px;">
+            <form method="POST" action="/testimonials">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                <div class="form-field">
+                  <label for="name">Full Name *</label>
+                  <input class="form-input" type="text" id="name" name="name" placeholder="Jane Doe" required />
+                </div>
+                <div class="form-field">
+                  <label for="company">Company</label>
+                  <input class="form-input" type="text" id="company" name="company" placeholder="Acme Corp" />
+                </div>
+                <div class="form-field">
+                  <label for="role">Role</label>
+                  <input class="form-input" type="text" id="role" name="role" placeholder="Operations Manager" />
+                </div>
+                <div class="form-field">
+                  <label for="rating">Rating</label>
+                  <select class="form-input" id="rating" name="rating">
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Very Good</option>
+                    <option value="3">3 - Good</option>
+                    <option value="2">2 - Fair</option>
+                    <option value="1">1 - Needs Work</option>
+                  </select>
+                </div>
+                <div class="form-field" style="grid-column:1 / -1;">
+                  <label for="title">Review Title *</label>
+                  <input class="form-input" type="text" id="title" name="title" placeholder="A concise summary of your experience" required />
+                </div>
+                <div class="form-field" style="grid-column:1 / -1;">
+                  <label for="review">Your Review *</label>
+                  <textarea class="form-input" id="review" name="review" rows="5" placeholder="Tell us about your experience with the platform..." required></textarea>
+                </div>
+                <div style="grid-column:1 / -1;">
+                  <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">Post Review <i class="fas fa-paper-plane"></i></button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </details>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

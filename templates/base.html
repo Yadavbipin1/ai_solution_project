@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}AI-Solution — Industrial AI Automation{% endblock %}</title>
+  <meta name="description" content="Enterprise-grade industrial AI automation solutions for manufacturing, energy, and process industries." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0052FF',
+            cyan: '#00D4FF',
+            dark: '#0B0F19',
+          }
+        }
+      },
+      corePlugins: { preflight: false }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}?v=1.0.2" />
+
+  {% block head %}{% endblock %}
+</head>
+<body>
+
+  <!-- ======================================================
+       NAVIGATION
+       ====================================================== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <!-- Logo -->
+        <a href="/" class="nav-logo">
+          <div class="nav-logo-icon">A</div>
+          <div class="nav-logo-text">
+            <span class="nav-logo-name">AI-Solution</span>
+            <span class="nav-logo-sub">ALINSIGHT Platform</span>
+          </div>
+        </a>
+
+        <!-- Center links -->
+        <ul class="nav-links">
+          <li><a href="/" class="{% if request.url.path == '/' %}active{% endif %}">Home</a></li>
+          <li><a href="/events" class="{% if request.url.path == '/events' %}active{% endif %}">Events</a></li>
+          <li><a href="/product" class="{% if request.url.path == '/product' %}active{% endif %}">Product</a></li>
+          <li><a href="/testimonials" class="{% if request.url.path == '/testimonials' %}active{% endif %}">Testimonials</a></li>
+          <li><a href="/blog" class="{% if request.url.path == '/blog' %}active{% endif %}">Blog</a></li>
+          <li><a href="/contact" class="{% if request.url.path == '/contact' %}active{% endif %}">Contact Us</a></li>
+        </ul>
+
+        <!-- Right CTA -->
+        <div class="nav-actions">
+          <a href="/contact" class="btn btn-primary btn-sm">Get Started <i class="fas fa-arrow-right"></i></a>
+          <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/events">Events</a></li>
+      <li><a href="/product">Product</a></li>
+      <li><a href="/testimonials">Testimonials</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/contact">Contact Us</a></li>
+    </ul>
+    <a href="/contact" class="btn btn-primary" style="width:100%;justify-content:center;">Get Started <i class="fas fa-arrow-right"></i></a>
+  </div>
+
+  <!-- ======================================================
+       PAGE CONTENT
+       ====================================================== -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ======================================================
+       FOOTER
+       ====================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-main">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="/" class="nav-logo">
+            <div class="nav-logo-icon">A</div>
+            <div class="nav-logo-text">
+              <span class="nav-logo-name">AI-Solution</span>
+              <span class="nav-logo-sub">ALINSIGHT Platform</span>
+            </div>
+          </a>
+          <p>Pioneering enterprise-grade AI automation for industrial ecosystems across manufacturing, energy, and process industries.</p>
+        </div>
+
+        <!-- Quick links -->
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/events">Events &amp; Conferences</a></li>
+            <li><a href="/product">Product &amp; Pricing</a></li>
+            <li><a href="/testimonials">Testimonials &amp; Reviews</a></li>
+            <li><a href="/blog">Blog &amp; Insights</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul class="footer-links">
+            <li><a href="#">About ALINSIGHT</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press &amp; Media</a></li>
+            <li><a href="#">Partner Network</a></li>
+            <li><a href="/admin/login">Admin Panel</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="footer-col">
+          <h5>Stay Informed</h5>
+          <div class="newsletter-form">
+            <p>Subscribe to our technical briefings and product updates.</p>
+            <div class="newsletter-input-row">
+              <input type="email" placeholder="professional@email.com" />
+              <button class="btn btn-primary btn-sm">Subscribe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2024 Wireframe Project. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookies</a>
+          <a href="#">FAQ</a>
+          <a href="/admin/login">AdminPanel</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating AI Chat Widget -->
+  <div id="chat-fab" title="Chat with ALINSIGHT">
+    <i class="fas fa-robot"></i>
+  </div>
+
+  <div class="ai-card" id="ai-assistant-card">
+    <div class="ai-card-header">
+      <div class="ai-card-header-left">
+        <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+        <div class="ai-header-info">
+          <h4>ALINSIGHT Assistant</h4>
+          <p><span class="dot dot-active"></span> Online &nbsp;·&nbsp; Always here</p>
+        </div>
+      </div>
+      <button class="ai-close-btn" id="close-assistant" title="Close">×</button>
+    </div>
+
+    <div class="ai-messages" id="chat-messages"></div>
+
+    <div class="ai-input-area">
+      <input type="text" id="chat-input" placeholder="Ask a question..." autocomplete="off" />
+      <button class="ai-send-btn" id="send-btn" title="Send"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- AOS -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- AI Assistant JS -->
+  <script src="{{ url_for('static', path='js/assistant.js') }}"></script>
+
+  <script>
+    // AOS init
+    AOS.init({ duration: 700, once: true, offset: 60, easing: 'ease-out-cubic' });
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+    // Default: scrolled on non-hero pages
+    if (window.scrollY > 0 || !document.querySelector('.hero')) {
+      navbar.classList.add('scrolled');
+    }
+
+    // Mobile menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+        mobileMenu.classList.remove('open');
+      }
+    });
+
+    // Counter animation
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.count, 10);
+      const duration = 1800;
+      const step = target / (duration / 16);
+      let current = 0;
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = Math.floor(current).toLocaleString();
+      }, 16);
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('[data-count]').forEach(el => io.observe(el));
+  </script>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>
